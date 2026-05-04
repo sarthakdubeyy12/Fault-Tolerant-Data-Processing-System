@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Processor UI</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Event Processor Dashboard</h1>
+          <p>Submit raw events, simulate failures, and inspect processed data.</p>
+        </div>
+        <div class="status-pill" id="api-status">Checking API...</div>
+      </header>
+
+      <main>
+        <section class="panel panel-primary">
+          <div class="panel-header">
+            <h2>Submit Raw Event</h2>
+            <p class="panel-subtitle">Send a raw event payload directly to the processor.</p>
+          </div>
+
+          <form id="event-form" class="form-grid">
+            <label>
+              Event Source
+              <input type="text" id="event-source" placeholder="e.g. client_A" required />
+            </label>
+            <label>
+              Simulate Failure
+              <div class="checkbox-row">
+                <input type="checkbox" id="simulate-failure" />
+                <span>Force failure mode</span>
+              </div>
+            </label>
+            <label class="full-width">
+              Raw Payload JSON
+              <textarea id="event-payload" rows="8" spellcheck="false">{"client_id":"client_A","metric":"revenue","amount":"1200","timestamp":"2023-12-31T18:30:00Z"}</textarea>
+            </label>
+            <div class="form-actions full-width">
+              <button type="submit" class="button button-primary">Submit Event</button>
+              <button type="button" id="reset-payload" class="button button-secondary">Reset Payload</button>
+            </div>
+          </form>
+
+          <div class="response-card" id="submit-response" hidden>
+            <h3>Submission Result</h3>
+            <pre id="submit-json"></pre>
+          </div>
+        </section>
+
+        <section class="panel panel-secondary">
+          <div class="panel-header">
+            <h2>Processed Events</h2>
+            <p class="panel-subtitle">Live list of canonical accepted or duplicate events.</p>
+          </div>
+
+          <div class="toolbar">
+            <label>
+              Client ID filter
+              <input type="text" id="events-client-filter" placeholder="Optional client_A" />
+            </label>
+            <button type="button" id="refresh-events" class="button button-tertiary">Refresh</button>
+          </div>
+
+          <div class="table-wrapper" id="events-table"></div>
+        </section>
+
+        <section class="panel panel-secondary">
+          <div class="panel-header">
+            <h2>Failed / Rejected Events</h2>
+            <p class="panel-subtitle">Inspect the raw payload and rejection reason.</p>
+          </div>
+
+          <button type="button" id="refresh-failed" class="button button-tertiary">Refresh Failed Events</button>
+          <div class="table-wrapper" id="failed-table"></div>
+        </section>
+
+        <section class="panel panel-secondary">
+          <div class="panel-header">
+            <h2>Aggregated Results</h2>
+            <p class="panel-subtitle">Group totals by client and metric with optional filters.</p>
+          </div>
+
+          <div class="toolbar">
+            <label>
+              Client ID
+              <input type="text" id="agg-client-filter" placeholder="Optional client_A" />
+            </label>
+            <label>
+              From
+              <input type="datetime-local" id="agg-from" />
+            </label>
+            <label>
+              To
+              <input type="datetime-local" id="agg-to" />
+            </label>
+            <button type="button" id="refresh-aggregations" class="button button-tertiary">Refresh</button>
+          </div>
+
+          <div class="table-wrapper" id="aggregations-table"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

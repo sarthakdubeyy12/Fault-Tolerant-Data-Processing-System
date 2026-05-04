@@ -1,0 +1,15 @@
+{
+  "name": "fault-tolerant-processor-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "express": "^4.18.2",
+    "sql.js": "^1.10.3",
+    "zod": "^3.22.4"
+  }
+}
